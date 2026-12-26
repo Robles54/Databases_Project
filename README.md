@@ -2,6 +2,8 @@
 **
 The Internship Application Management System is a relational database and REST API designed to track student internship applications, available internship postings, recruiter assignments, and final hiring or rejection outcomes. It supports prospective applicants browsing open postings and managing their own applicant profiles, while restricting posting management, applicant analytics, and official hiring decisions to HR administrators.
 
+MAKE SURE TO READ CURL Statement.md
+
 **USE CASES:
 **Every endpoint requires a valid session token (Authorization: Bearer <token>) unless marked Anyone (Public).
 
