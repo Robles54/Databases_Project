@@ -6,23 +6,41 @@ The Internship Application Management System is a relational database and REST A
 **Every endpoint requires a valid session token (Authorization: Bearer <token>) unless marked Anyone (Public).
 
 1: Register a User Account — Anyone (for APPLICANT role) or ADMIN (for ADMIN role). Allows a prospective student to self-register an APPLICANT account, or allows an authenticated ADMIN to create new ADMIN or APPLICANT accounts.
+
 2: Log In — Anyone. Authenticates a user via username and password against their stored bcrypt hash and issues an 8-hour session token.
+
 3: Log Out — Any logged-in user (APPLICANT, ADMIN). Ends the caller's active session by invalidating their current bearer token.
+
 4: List All User Accounts — ADMIN only. Retrieves an alphabetical list of all registered usernames and their assigned roles.
+
 5: Browse Open Internship Postings (View) — Anyone (Public). Retrieves currently open internship postings via OPEN_POSTINGS_VIEW, hiding internal HR contacts and closed postings.
+
 6: View All Internship Postings and Application Counts — Anyone (Public). Lists all internship postings alongside the aggregated count of associated applications.
+
 7: View Unapplied Internship Postings — ADMIN only. Identifies internship postings that currently have zero records in INTERNSHIP_APPLICATION using a subquery.
+
 8: Create an Internship Posting — ADMIN only. Adds a new internship posting with title, division, company, location, required technical skills, HR contact, salary, dates, and application status.
+
 9: Update an Internship Posting — ADMIN only. Modifies an existing internship posting's details, salary, dates, or whether it is accepting applications.
+
 10: Delete an Internship Posting — ADMIN only. Removes an internship posting that is not referenced by existing applications.
+
 11: Create an Applicant Profile — Any logged-in user (APPLICANT, ADMIN). Submits a new applicant profile record linked to the caller's session username.
+
 12: View Single Applicant Profile — Any logged-in user (APPLICANT, ADMIN). Retrieves an applicant's summary by ID (APPLICANT users may only view their own records; ADMIN users may view any record).
+
 13: Update an Applicant Profile — Any logged-in user (APPLICANT, ADMIN). Updates an existing applicant record (APPLICANT users may only modify their own records; ADMIN users may modify any record).
+
 14: Delete an Applicant Profile — Any logged-in user (APPLICANT, ADMIN). Deletes an applicant record (APPLICANT users may only delete their own records; ADMIN users may delete any record).
+
 15: List All Applicants and Filter by Class Year — ADMIN only. Retrieves all applicants sorted alphabetically by last name, or filters the applicant pool by graduation class year.
+
 16: View Applications for an Applicant — Any logged-in user (APPLICANT, ADMIN). Retrieves matching internship postings, hiring managers, and recruiters for an applicant (APPLICANT users may only view their own applications; ADMIN users may view any applicant's applications).
+
 17: Hire an Applicant — ADMIN only. Atomically updates the applicant's status to accepted (Accepted = 1, Pending = 0, Rejected = 0) and inserts an employment record into STUDENT_HIRED using a locking read (SELECT ... FOR UPDATE).
+
 18: View Unified Hiring and Denial Decisions — ADMIN only. Combines hired candidates (STUDENT_HIRED) and rejected candidates (DENIED_APPLICANT) using a UNION query to display all finalized applicant outcomes.
+
 19: View High-Demand Division Analytics — ADMIN only. Aggregates applicant counts by Division_Applied and returns divisions whose applicant volume meets or exceeds the average across all divisions.
 
 **API DOCUMENT INFORMATION:
