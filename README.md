@@ -141,6 +141,7 @@ Errors: 400 non-numeric id; 401 unauthenticated; 403 caller is not an ADMIN; 404
 
 **Applicant, Application, Hiring, and Analytics Endpoints
 **
+
 11. POST /applicants
 Description: Create a new applicant profile record (UC-11).
 Who may call: Any logged-in user (APPLICANT, ADMIN).
